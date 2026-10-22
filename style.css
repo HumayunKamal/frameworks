@@ -10,22 +10,6 @@
     --circle-bg-2: #EBE0F8;
     --circle-bg-3: #FCE1E4;
 
-    /* Surfaces */
-    --surface: #f3fcf0;
-    --on-surface: #191c19;
-    --surface-dim: #d4ddd1;
-    --surface-bright: #f3fcf0;
-    --surface-container-lowest: #ffffff;
-    --surface-container-low: #edf6ea;
-    --surface-container: #e8f0e5;
-    --surface-container-high: #e2eadf;
-    --surface-container-highest: #dce4d9;
-
-    /* Outlines & Variants */
-    --outline: #727970;
-    --outline-variant: #c1c9be;
-    --on-surface-variant: #424941;
-
     /* Typography */
     --font-headline: 'Newsreader', serif;
     --font-body: 'Manrope', sans-serif;
@@ -35,6 +19,11 @@
     --roundness-md: 8px;
     --roundness-lg: 16px;
     --roundness-full: 9999px;
+
+    /* Shadow */
+    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
+
+
 }
 
 * {
@@ -61,15 +50,18 @@
     initial-value: 0deg;
 }
 
+html {
+    font-size: 62.50%;
+}
+
 body {
     font-family: 'Manrope', sans-serif;
     font-weight: 400;
     scroll-behavior: smooth;
     cursor: none;
 
-
     background-color: var(--background);
-    /* background-image: linear-gradient(in oklch longer hue to right,
+    background-image: linear-gradient(in oklch longer hue to right,
             oklch(0.93 0.08 var(--hue1) / 50%),
             oklch(0.93 0.08 var(--hue2) / 50%)),
         linear-gradient(in oklch longer hue to bottom,
@@ -79,14 +71,31 @@ body {
     color: PaleVioletRed;
 
     animation-name: anim_bg;
-    animation-duration: 5s;
+    animation-duration: 10s;
     animation-timing-function: linear;
-    animation-iteration-count: infinite; */
+    animation-iteration-count: infinite;
 
 
 }
 
+section {
+    position: relative;
+    /* width: 100%; */
+    height: auto;
+    min-height: 100dvh;
+}
+
+
 /* Background Circles */
+.hue_circles {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+}
+
 .hue_circles div:nth-child(1) {
     position: absolute;
     left: 5dvw;
@@ -186,14 +195,75 @@ h2 {
     font-weight: 700;
 }
 
-section {
-    position: relative;
-    width: 100%;
-    height: auto;
-    min-height: 100vh;
+
+.container {
     display: grid;
-    place-items: center;
+    grid-template-columns: repeat(12, 1fr);
+    column-gap: 20px;
+    margin-inline: 144px;
+
 }
+
+.header {
+    background-color: var(--background);
+    padding: 2rem;
+
+
+    .logo {
+        font-family: 'Newsreader', serif;
+        color: var(--primary);
+        grid-column: 1 / 3;
+        font-size: 3rem;
+        text-decoration: none;
+    }
+
+    .navLinks {
+        font-size: 1.6rem;
+        font-weight: bold;
+        font-family: var(--font-body);
+
+        grid-column: 5 / 9;
+        display: flex;
+        flex-direction: row;
+        gap: 1rem;
+        list-style: none;
+    }
+}
+
+.dropDown {
+    position: relative;
+    display: inline-block;
+
+    &:hover {
+        .dropDown-content {
+            display: block;
+            background-color: var(--background);
+            padding: 1rem 2rem;
+            margin-top: 0.1rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+
+
+            box-shadow: var(--shadow-sm);
+            border-radius: var(--roundness-md);
+        }
+
+    }
+}
+
+hr {
+    color: var(--primary)
+}
+
+.dropDown-content {
+    display: none;
+    position: absolute;
+    z-index: 1;
+}
+
+
+
 
 /* Background Animation */
 
@@ -211,7 +281,7 @@ section {
 
 
 /* Dark Mode */
-
+/* 
 @media (prefers-color-scheme: dark) {
     :root {
         --primary: #ffb3bc;
@@ -233,7 +303,7 @@ section {
         --outline-variant: #424941;
         --on-surface-variant: #c1c9be;
     }
-}
+} */
 
 
 
