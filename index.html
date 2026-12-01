@@ -19,24 +19,28 @@
 
         <div class="header">
             <div class="container">
-                <a href="/" class="logo">Aspire</a>
-                <ul class="navLinks">
-                    <div class="dropDown">
-                        <li>Program</li>
-                        <div class="dropDown-content">
-                            <li>
-                                Intoduction
-                            </li>
-                            <hr>
+                <a href="./index.html" class="logo">Aspire</a>
 
-                            <li>
-                                Leadership
-                            </li>
-                        </div>
-                    </div>
-                    <li> Career</li>
-                    <li> Frameworks</li>
-                    <li> About</li>
+                <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-navigation"
+                    aria-label="Open menu">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+
+                <ul class="navLinks" id="main-navigation">
+                    <li class="dropDown">
+                        <button class="dropDown-title" type="button" aria-expanded="false">
+                            Program <span aria-hidden="true">›</span>
+                        </button>
+                        <ul class="dropDown-content">
+                            <li><a href="#introduction">Introduction</a></li>
+                            <li><a href="#leadership">Leadership</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="#career">Career</a></li>
+                    <li><a href="#frameworks">Frameworks</a></li>
+                    <li><a href="#about">About</a></li>
                 </ul>
             </div>
         </div>
