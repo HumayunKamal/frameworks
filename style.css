@@ -5,11 +5,6 @@
     --secondary: #564145;
     --tertiary: #49635e;
 
-    /* Hue */
-    --circle-bg-1: #DCF3E6;
-    --circle-bg-2: #EBE0F8;
-    --circle-bg-3: #FCE1E4;
-
     /* Typography */
     --font-headline: 'Newsreader', serif;
     --font-body: 'Manrope', sans-serif;
@@ -22,8 +17,6 @@
 
     /* Shadow */
     --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
-
-
 }
 
 * {
@@ -57,8 +50,6 @@ html {
 body {
     font-family: 'Manrope', sans-serif;
     font-weight: 400;
-    scroll-behavior: smooth;
-    cursor: none;
 
     background-color: var(--background);
     background-image: linear-gradient(in oklch longer hue to right,
@@ -74,119 +65,12 @@ body {
     animation-duration: 10s;
     animation-timing-function: linear;
     animation-iteration-count: infinite;
-
-
 }
 
 section {
     position: relative;
-    /* width: 100%; */
     height: auto;
     min-height: 100dvh;
-}
-
-
-/* Background Circles */
-.hue_circles {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    z-index: -1;
-}
-
-.hue_circles div:nth-child(1) {
-    position: absolute;
-    left: 5dvw;
-    top: -10dvw;
-    background-color: var(--circle-bg-1);
-    opacity: 0.6;
-    width: max(36dvw, 200px);
-    height: max(26dvw, 200px);
-    border-radius: 80%;
-    filter: blur(13px);
-    box-shadow: 0 0 30px var(--circle-bg-1);
-}
-
-.hue_circles div:nth-child(2) {
-    position: absolute;
-    right: 12dvw;
-    top: 1dvw;
-    background-color: var(--circle-bg-2);
-    opacity: 0.6;
-    width: max(38dvw, 200px);
-    height: max(28dvw, 200px);
-    border-radius: 80%;
-    filter: blur(15px);
-    box-shadow: 0 0 30px var(--circle-bg-2);
-}
-
-.hue_circles div:nth-child(3) {
-    position: absolute;
-    bottom: 2dvw;
-    left: 22dvw;
-    background-color: var(--circle-bg-3);
-    opacity: 0.6;
-    width: max(30dvw, 200px);
-    height: max(30dvw, 200px);
-    border-radius: 100%;
-    filter: blur(15px);
-    box-shadow: 0 0 30px var(--circle-bg-3);
-}
-
-.hue_circles div:nth-child(4) {
-    position: absolute;
-    bottom: 0dvw;
-    right: 10dvw;
-    background-color: var(--circle-bg-1);
-    opacity: 0.6;
-    width: max(25dvw, 200px);
-    height: max(25dvw, 200px);
-    border-radius: 100%;
-    filter: blur(15px);
-    box-shadow: 0 0 30px var(--circle-bg-1);
-}
-
-@media screen and (max-width: 640px) {
-    body {
-        cursor: default;
-    }
-
-    #cursor-dot,
-    #cursor-ring {
-        display: none !important;
-    }
-}
-
-/* CUSTOM CURSOR */
-#cursor-dot {
-    width: 8px;
-    height: 8px;
-    background: var(--primary);
-    border-radius: 50%;
-    position: fixed;
-    top: 0;
-    left: 0;
-    pointer-events: none;
-    z-index: 9999;
-    transform: translate(-50%, -50%);
-    transition: transform 0.1s, width 0.2s, height 0.2s, background 0.2s;
-}
-
-#cursor-ring {
-    width: 36px;
-    height: 36px;
-    border: 1.5px solid var(--primary);
-    border-radius: 50%;
-    position: fixed;
-    top: 0;
-    left: 0;
-    pointer-events: none;
-    z-index: 9998;
-    transform: translate(-50%, -50%);
-    transition: transform 0.12s cubic-bezier(0.23, 1, 0.32, 1), width 0.3s,
-        height 0.3s, border-color 0.3s;
 }
 
 h1,
@@ -195,24 +79,13 @@ h2 {
     font-weight: 700;
 }
 
-
-.container {
-    display: grid;
-    grid-template-columns: repeat(12, 1fr);
-    column-gap: 20px;
-    margin-inline: 144px;
-
-}
-
 .header {
     background-color: var(--background);
     padding: 2rem;
 
-
     .logo {
         font-family: 'Newsreader', serif;
         color: var(--primary);
-        grid-column: 1 / 3;
         font-size: 3rem;
         text-decoration: none;
     }
@@ -221,13 +94,14 @@ h2 {
         font-size: 1.6rem;
         font-weight: bold;
         font-family: var(--font-body);
-
-        grid-column: 5 / 9;
-        display: flex;
-        flex-direction: row;
-        gap: 1rem;
+        gap: 2rem;
         list-style: none;
+
     }
+}
+
+.navLinks li {
+    cursor: pointer;
 }
 
 .dropDown {
@@ -243,7 +117,6 @@ h2 {
             display: flex;
             flex-direction: column;
             gap: 0.5rem;
-
 
             box-shadow: var(--shadow-sm);
             border-radius: var(--roundness-md);
@@ -262,8 +135,25 @@ hr {
     z-index: 1;
 }
 
+@media screen and (min-width:640px) {
+    .container {
+        display: grid;
+        grid-template-columns: repeat(12, 1fr);
+        column-gap: 20px;
+        margin-inline: 144px;
 
+        .logo {
+            grid-column: 1 / 3;
 
+        }
+
+        .navLinks {
+            grid-column: 5 / 9;
+            display: flex;
+            flex-direction: row;
+        }
+    }
+}
 
 /* Background Animation */
 
